@@ -31,7 +31,7 @@ dependencies = [
   "mammos-dft==0.5.0",
   "mammos-entity==0.15.0",
   "mammos-spindynamics==0.5.0",
-  "mammos-units==0.3.2",
+  "mammos-units==0.3.3",
   "tommos-adapter==0.1.0",
 ]
 
