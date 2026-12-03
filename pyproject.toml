@@ -29,10 +29,11 @@ dependencies = [
   "mammos-ai==0.2.0",
   "mammos-analysis==0.6.0",
   "mammos-dft==0.5.0",
-  "mammos-entity==0.13.0",
+  "mammos-entity==0.14.0",
   "mammos-mumag==0.11.0",
   "mammos-spindynamics==0.4.0",
   "mammos-units==0.3.3",
+  "tommos-adapter==0.1.0",
 ]
 
 [project.scripts]
@@ -99,6 +100,13 @@ ubermag = ">=2024"
 
 [tool.pixi.pypi-dependencies]
 mammos = { path = ".", editable = true }
+tetgen = ">=0.8.4,<0.9"
+tommos-adapter = { git = "https://github.com/MaMMoS-project/tommos-adapter.git", rev = "801a9fafde84186ba9e7e3847721e06b61e65c11" }
+
+# Remove these overrides once tommos-adapter no longer references the deleted master branches.
+[tool.pixi.pypi-options.dependency-overrides]
+micromagneticdata = { git = "https://github.com/ubermag/micromagneticdata.git", rev = "288a14a9e8e62db93556f33c9cc366830d957249" }
+ubermagtable = { git = "https://github.com/ubermag/ubermagtable.git", rev = "31dfa8ce0920643f14e43c91e5adf1c822702db7" }
 
 [tool.pixi.tasks]
 examples = "jupyter-lab examples"
