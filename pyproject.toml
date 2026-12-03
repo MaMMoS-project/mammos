@@ -32,7 +32,7 @@ dependencies = [
   "mammos-entity==0.13.0",
   "mammos-mumag==0.11.0",
   "mammos-spindynamics==0.4.0",
-  "mammos-units==0.3.2",
+  "mammos-units==0.3.3",
 ]
 
 [project.scripts]
