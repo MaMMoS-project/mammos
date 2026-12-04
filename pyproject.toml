@@ -103,11 +103,11 @@ neper = "*"
 [tool.pixi.target.linux-64.dependencies]
 esys-escript = ">=5.10,<6"
 neper = "*"
-ubermag = ">=2024"
 
 [tool.pixi.pypi-dependencies]
 mammos = { path = ".", editable = true }
-tommos-adapter = { git = "https://github.com/MaMMoS-project/tommos-adapter.git", rev = "ce5f79ac6304e9de01dfcd92c8dc0f1917edf68a" }
+tommos-adapter = { git = "https://github.com/MaMMoS-project/tommos-adapter.git" }
+ubermag = "==2026.12"
 
 [tool.pixi.tasks]
 examples = "jupyter-lab examples"
