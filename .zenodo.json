@@ -109,7 +109,7 @@
     }
   ],
   "title": "mammos",
-  "description": "Meta package to install the full MaMMoS simulation suite.",
+  "description": "Magnetic Multiscale Modeling Suite.",
   "upload_type": "software",
   "license": "mit",
   "language": "eng",
