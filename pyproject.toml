@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "mammos"
 version = "0.13.0"
-description = "A multiphyscis simulation suite for magnetic materials."
+description = "Magnetic Multiscale Modeling Suite."
 readme = "README.md"
 authors = [
   { name = "Martin Lang" },
