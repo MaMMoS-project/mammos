@@ -68,7 +68,7 @@ doi: [10.5281/zenodo.15756441](https://doi.org/10.5281/zenodo.15756441).
   year={2025},
   publisher={Zenodo},
   doi={10.5281/zenodo.15756441},
-  url={https://doi.org/10.5281/zenodo.15756441}
+  url={https://github.com/MaMMoS-project/mammos}
 }
 ```
 
