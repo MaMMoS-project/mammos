@@ -86,11 +86,11 @@ pandas = "<2.3"
 pre-commit = "*"
 pytest = "*"
 ruff = "*"
-trame = ">=2.5.2"
-trame-client = ">=2.12.7"
-trame-server = ">=2.11.7"
-trame-vtk = ">=2.5.8"
-trame-vuetify = ">=2.3.1"
+trame = "==3.12.0"
+trame-client = ">=3.10.1,<4"
+trame-server = ">=3.4,<4"
+trame-vtk = "==2.10.2"
+trame-vuetify = "==3.2.0"
 towncrier = "*"
 uppasd = "*"
 
@@ -99,6 +99,7 @@ esys-escript = ">=5.10,<6"
 
 [tool.pixi.pypi-dependencies]
 mammos = { path = ".", editable = true }
+pyvista = { version = "==0.47.0", extras = [ "jupyter" ] }
 tommos-adapter = { git = "https://github.com/MaMMoS-project/tommos-adapter.git" }
 ubermag = "==2026.12"
 
