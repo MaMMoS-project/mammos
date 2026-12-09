@@ -29,7 +29,7 @@ dependencies = [
   "mammos-ai==0.2.0",
   "mammos-analysis==0.6.0",
   "mammos-dft==0.5.0",
-  "mammos-entity==0.14.0",
+  "mammos-entity==0.13.0",
   "mammos-mumag==0.11.0",
   "mammos-spindynamics==0.4.0",
   "mammos-units==0.3.3",
@@ -86,22 +86,21 @@ pandas = "<2.3"
 pre-commit = "*"
 pytest = "*"
 ruff = "*"
-trame = "==3.12.0"
-trame-client = ">=3.10.1,<4"
-trame-server = ">=3.4,<4"
-trame-vtk = "==2.10.2"
-trame-vuetify = "==3.2.0"
+trame = ">=2.5.2"
+trame-client = ">=2.12.7"
+trame-server = ">=2.11.7"
+trame-vtk = ">=2.5.8"
+trame-vuetify = ">=2.3.1"
 towncrier = "*"
 uppasd = "*"
 
 [tool.pixi.target.linux-64.dependencies]
 esys-escript = ">=5.10,<6"
+ubermag = ">=2024"
 
 [tool.pixi.pypi-dependencies]
 mammos = { path = ".", editable = true }
-pyvista = { version = "==0.47.0", extras = [ "jupyter" ] }
 tommos-adapter = { git = "https://github.com/MaMMoS-project/tommos-adapter.git" }
-ubermag = "==2026.12"
 
 [tool.pixi.tasks]
 examples = "jupyter-lab examples"
