@@ -14,8 +14,10 @@ dist
 docs/build/
 docs/packages
 docs/source/api/mammos*
+docs/source/api/tommos*
 docs/source/demonstrator
 docs/source/examples/mammos-*
+docs/source/examples/tommos*
 docs/source/examples/workflows
 
 examples/hystloop
