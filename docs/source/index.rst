@@ -47,9 +47,9 @@ running the examples for the individual packages interactively in the cloud.
      - :doc:`examples/mammos-entity/index`
      - :doc:`api/mammos_entity`
      - |binder-entity-1| |binder-entity-2|
-   * - `mammos-mumag <https://github.com/mammos-project/mammos-mumag>`__
-     - :doc:`examples/mammos-mumag/index`
-     - :doc:`api/mammos_mumag`
+   * - `tommos-adapter <https://github.com/mammos-project/tommos-adapter>`__
+     - :doc:`examples/tommos-adapter/index`
+     - :doc:`api/tommos_adapter`
      - |binder-mumag-1| |binder-mumag-2|
    * - `mammos-spindynamics <https://github.com/mammos-project/mammos-spindynamics>`__
      - :doc:`examples/mammos-spindynamics/index`

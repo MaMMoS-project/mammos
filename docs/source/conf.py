@@ -4,21 +4,41 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 from __future__ import annotations
 
+import importlib.metadata
 import os
+import re
 from pathlib import Path
+import shutil
 import sys
 from typing import TYPE_CHECKING
 
+import anywidget
 from sphinx.domains.python import PythonDomain
 from sphinx.ext import intersphinx
+from sphinx.util import logging
 
 sys.path.insert(0, str(Path(__file__).parent.resolve()))
+logger = logging.getLogger(__name__)
+
+
+def vendored(package: str, file: str) -> str:
+    """Return the path of a vendored file relative to _static/.
+
+    Vendored files live in _static/vendor/<package>-<version>/.
+    """
+    static = Path(__file__).parent / "_static"
+    matches = list(static.glob(f"vendor/{package}-*/{file}"))
+    if len(matches) != 1:
+        raise ValueError(f"Expected one vendored {package} {file}, found {matches}")
+    return matches[0].relative_to(static).as_posix()
+
 
 if TYPE_CHECKING:
     from sphinx import addnodes, application, environment
     from docutils.nodes import Element
     from sphinx.application import Sphinx
     from sphinx.builders import Builder
+    from sphinx.config import Config
     from sphinx.environment import BuildEnvironment
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
@@ -52,8 +72,26 @@ myst_enable_extensions = [
     "amsmath",
     "colon_fence",
     "dollarmath",
+    "amsmath",
 ]
-nb_mime_priority_overrides = [("html", "application/vnd.jupyter.widget-view+json", None)]
+# myst-nb shows the output mime type with the lowest number. Its defaults rank
+# widgets first (10), then text/html (30), image/png (50), ..., text/latex (90)
+# and text/plain (100). Widgets only work with saved widget state and many,
+# e.g. mammos-entity's EntityCollection, need a live kernel, so 95 prefers
+# every static representation and only beats text/plain. That is the case for
+# pyvista's html backend, whose output has nothing else.
+nb_mime_priority_overrides = [("html", "application/vnd.jupyter.widget-view+json", 95)]
+# Widget views are rendered by the ipywidgets html-manager (embed-amd.js),
+# which needs require.js. myst-nb loads both from CDNs by default; these are
+# vendored copies (see _static/vendor/README.md). The html-manager asks
+# require.js for third-party widget modules first and falls back to its
+# default CDN (jsDelivr); requirejs-config.js maps anywidget to a local copy
+# (see copy_anywidget).
+nb_ipywidgets_js = {
+    vendored("requirejs", "require.min.js"): {},
+    "js/requirejs-config.js": {},
+    vendored("html-manager", "embed-amd.js"): {},
+}
 templates_path = ["_templates"]
 autosummary_generate = True
 autosummary_generate_overwrite = True
@@ -107,10 +145,14 @@ nb_execution_timeout = -1
 
 html_theme = "pydata_sphinx_theme"
 html_static_path = ["_static"]
-html_css_files = ["vendor/tippy.css", "css/custom.css"]
+html_css_files = [vendored("tippy.js", "tippy.css"), "css/custom.css"]
+# Popper and tippy are UMD bundles: once require.js is loaded they register via
+# an anonymous define() instead of as globals, which require.js rejects
+# ("Mismatched anonymous define()") and which breaks widgets and the entity
+# tooltips. Priority 400 loads them before myst-nb's require.js (500).
 html_js_files = [
-    "vendor/popper.min.js",
-    "vendor/tippy-bundle.umd.min.js",
+    (vendored("popper", "popper.min.js"), {"priority": 400}),
+    (vendored("tippy.js", "tippy-bundle.umd.min.js"), {"priority": 400}),
     "js/entity_tippy_click.js",
 ]
 html_logo = "_static/logo.png"
@@ -225,7 +267,56 @@ def missing_reference_handler(
             return intersphinx.missing_reference(app, env, node, contnode)
 
 
+def copy_anywidget(app: application.Sphinx, exception: Exception | None) -> None:
+    """Copy the installed anywidget's AMD bundle and license to _static/anywidget/.
+
+    The installed copy matches the widget state of notebooks executed during the
+    build.
+    """
+    if exception is not None or app.builder.format != "html":
+        return
+    dist = importlib.metadata.distribution("anywidget")
+    (license_file,) = (
+        f for f in dist.files if f.match("*.dist-info/licenses/LICENSE")
+    )
+    bundle = Path(anywidget.__file__).with_name("nbextension") / "index.js"
+    dest = Path(app.outdir, "_static", "anywidget")
+    dest.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(bundle, dest / "index.js")
+    shutil.copyfile(license_file.locate(), dest / "LICENSE")
+
+
+def check_html_manager_version(
+    app: application.Sphinx,  # noqa: ARG001
+    config: Config,  # noqa: ARG001
+) -> None:
+    """Warn if myst-nb's default html-manager differs from the vendored one."""
+    # Reads a default from myst-nb internals; anything unexpected only warns.
+    try:
+        from myst_nb.core.config import NbParserConfig
+
+        field = NbParserConfig.__dataclass_fields__["ipywidgets_js"]
+        (expected,) = {
+            match[1]
+            for url in field.default_factory()
+            if (match := re.search(r"html-manager@([^/]+)/", url))
+        }
+    except Exception as e:  # noqa: BLE001
+        logger.warning("Could not read myst-nb's html-manager version: %r", e)
+        return
+    version = Path(html_manager_js).parent.name.removeprefix("html-manager-")
+    if expected != version:
+        logger.warning(
+            "myst-nb uses @jupyter-widgets/html-manager %s, but %s is vendored; "
+            "see _static/vendor/README.md",
+            expected,
+            version,
+        )
+
+
 def setup(app: application.Sphinx):
     app.connect("autodoc-process-signature", autodoc_process_signature_handler)
+    app.connect("config-inited", check_html_manager_version)
+    app.connect("build-finished", copy_anywidget)
     app.connect("missing-reference", missing_reference_handler)
     app.add_domain(PatchedPythonDomain, override=True)

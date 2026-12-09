@@ -15,7 +15,7 @@ Further examples for the individual packages are available in these tutorials:
    mammos-analysis/index
    mammos-dft/index
    mammos-entity/index
-   mammos-mumag/index
+   tommos-adapter/index
    mammos-spindynamics/index
    mammos-units/index
 
