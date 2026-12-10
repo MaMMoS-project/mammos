@@ -132,8 +132,6 @@ def main():
         │   └── quickstart.ipynb
         ├── mammos-entity
         │   └── quickstart.ipynb
-        ├── mammos-mumag
-        │   └── quickstart.ipynb
         ├── mammos-spindynamics
         │   └── quickstart.ipynb
         └── mammos-units
@@ -149,7 +147,6 @@ def main():
         "mammos-analysis",
         "mammos-dft",
         "mammos-entity",
-        "mammos-mumag",
         "mammos-spindynamics",
         "mammos-units",
     ]:
