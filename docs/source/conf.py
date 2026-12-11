@@ -73,6 +73,7 @@ myst_enable_extensions = [
     "dollarmath",
     "amsmath",
 ]
+myst_heading_anchors = 3
 # myst-nb shows the output mime type with the lowest number. Its defaults rank
 # widgets first (10), then text/html (30), image/png (50), ..., text/latex (90)
 # and text/plain (100). Widgets only work with saved widget state and many,
@@ -303,7 +304,8 @@ def check_html_manager_version(
     except Exception as e:  # noqa: BLE001
         logger.warning("Could not read myst-nb's html-manager version: %r", e)
         return
-    version = Path(html_manager_js).parent.name.removeprefix("html-manager-")
+    html_manager_dir = Path(vendored("html-manager", "embed-amd.js")).parent
+    version = html_manager_dir.name.removeprefix("html-manager-")
     if expected != version:
         logger.warning(
             "myst-nb uses @jupyter-widgets/html-manager %s, but %s is vendored; "
