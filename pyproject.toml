@@ -94,6 +94,7 @@ towncrier = "*"
 uppasd = "*"
 
 [tool.pixi.target.unix.dependencies]
+neper = "*"
 trame-vtk = "==2.11.17"
 ubermag = ">=2026.12"
 
