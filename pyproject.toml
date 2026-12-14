@@ -93,7 +93,7 @@ trame-vuetify = ">=2.3.1"
 towncrier = "*"
 uppasd = "*"
 
-[tool.pixi.target.linux-64.dependencies]
+[tool.pixi.target.linux-64.pypi-dependencies]
 trame-vtk = ">=2.11.8"
 ubermag = ">=2026.12"
 
