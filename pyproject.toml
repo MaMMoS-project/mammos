@@ -88,13 +88,17 @@ ruff = "*"
 trame = "==3.12.0"
 trame-client = ">=2.12.7"
 trame-server = ">=2.11.7"
-trame-vtk = "==2.10.2"
+trame-vtk = ">=2.5.8"
 trame-vuetify = ">=2.3.1"
 towncrier = "*"
 uppasd = "*"
 
 [tool.pixi.target.linux-64.dependencies]
+trame-vtk = ">=2.11.8"
 ubermag = ">=2026.12"
+
+[tool.pixi.target.osx-arm64.dependencies]
+trame-vtk = "==2.10.2"
 
 [tool.pixi.pypi-dependencies]
 mammos = { path = ".", editable = true }
