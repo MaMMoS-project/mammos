@@ -27,11 +27,12 @@ jobs:
     # no doctests
     # - name: doc tests
     #   run: pixi run test-docstrings
+    - name: Setup headless display
+      uses: pyvista/setup-headless-display-action@v3
+      if: matrix.os == 'ubuntu-latest'
     - name: Test examples
+      run: pixi run test-notebooks
       if: matrix.os == 'ubuntu-latest'  # optional dependecies OOMMF and esys-escript only available on linux
-      env:
-        PYVISTA_OFF_SCREEN: "true"
-      run: xvfb-run -a pixi run test-notebooks
     - name: Keep pixi.lock artifact for debugging
       uses: actions/upload-artifact@v7
       with:
