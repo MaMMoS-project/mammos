@@ -95,8 +95,6 @@ uppasd = "*"
 
 [tool.pixi.target.unix.dependencies]
 trame-vtk = "==2.11.8"
-
-[tool.pixi.target.linux-64.dependencies]
 ubermag = ">=2026.12"
 
 [tool.pixi.pypi-dependencies]
