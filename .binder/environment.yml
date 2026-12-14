@@ -5,7 +5,7 @@ channels:
 dependencies:
   - python=3.14
   - bayesian-optimization
-  - ubermag
+  - ubermag>=2026.12
   - uppasd
   - pip
   - pip:
