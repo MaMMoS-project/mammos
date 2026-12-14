@@ -5,7 +5,6 @@ channels:
 dependencies:
   - python=3.11
   - bayesian-optimization
-  - esys-escript
   - ubermag
   - uppasd
   - pip
