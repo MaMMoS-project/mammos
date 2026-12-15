@@ -3,14 +3,12 @@ channels:
   - conda-forge
   - nodefaults
 dependencies:
-  - python=3.11
+  - python=3.14
   - bayesian-optimization
-  - esys-escript
-  - ubermag
+  - ubermag>=2026.12
   - uppasd
+  - tetgen
+  - neper
   - pip
   - pip:
-      - --extra-index-url https://wheels.vtk.org  # based on https://github.com/pyvista/pyvista/blob/main/docker/slim.Dockerfile
-      - vtk-osmesa
       - mammos==0.13.0
-      - trame_jupyter_extension
