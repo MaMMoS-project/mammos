@@ -7,6 +7,8 @@ dependencies:
   - bayesian-optimization
   - ubermag>=2026.12
   - uppasd
+  - tetgen
+  - neper
   - pip
   - pip:
       - mammos==0.13.0
