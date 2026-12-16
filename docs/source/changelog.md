@@ -56,6 +56,10 @@ updated according to the largest bump of any of the dependent packages.
 : - The `MagnetizationData` class is now a subclass of `mammos_entity.EntityCollection` and not a Pydantic `dataclass` anymore. Therefore the `pydantic` dependency was removed. ([PR98](https://github.com/MaMMoS-project/mammos-spindynamics/pull/98))
   - The property `U_binder` for both `RunData` and `TemperatureSweepData` is now called `U_L` and it returns a `mammos_entity.Entity` object with label `BinderCumulant`. ([PR110](https://github.com/MaMMoS-project/mammos-spindynamics/pull/110))
 
+### Removed
+
+The package `mammos-mumag` has been removed from the `mammos` metapackage dependency list. It is superseeded by `tommos` + `tommos_adapter`.
+
 ### Fixed
 
 `mammos-analysis`
