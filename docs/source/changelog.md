@@ -6,6 +6,84 @@ updated according to the largest bump of any of the dependent packages.
 
 % ADD NEW ENTRIES BELOW THIS COMMENT.
 
+## 0.14.0 -- 2026-12-16
+
+### Added
+
+`mammos-ai`
+: - Added interface methods for an inverse AI model that predicts intrinsic parameters Ms, A, and K1 from Hc, Mr, and BHmax. ([PR47](https://github.com/MaMMoS-project/mammos-ai/pull/47))
+  - Added symbolic regression model `cube50_singlegrain_symbolic_regression_v1.0`. ([PR55](https://github.com/MaMMoS-project/mammos-ai/pull/55))
+
+`mammos-analysis`
+: - Refactor BHmax calculation to use B = μ₀(H + M) internally and support 4th-quadrant hysteresis loops. ([PR65](https://github.com/MaMMoS-project/mammos-analysis/pull/65))
+
+`mammos-entity`
+: - HTML representation for EntityCollection with support for collapsing nested collections. The HTML representation of Entity has been reworked to better align with the collection representation. ([PR232](https://github.com/MaMMoS-project/mammos-entity/pull/232))
+  - Re-introduce slicing of `Entity` objects. `Entity.__getitem__` delegates to the underlying Quantity and returns a new `Entity` preserving ontology label, unit, and description. ([PR243](https://github.com/MaMMoS-project/mammos-entity/pull/243))
+  - Tab-completion for dict-like access of elements in an EntityCollection in ipython/Jupyter notebooks. ([PR253](https://github.com/MaMMoS-project/mammos-entity/pull/253))
+
+`tommos-adapter`: First version of the Ubermag adapter for the micromagnetic simulation package tommos.
+: - Two drivers are avilable: `HysteresisDriver` for running hysteresis loops and `MinDriver` for energy minimization with or without an external field.
+  - The function `create_mesh` can be used to create a mesh via `tommos mesh`. Alternatively, `read_mesh` can be used to read externally defined meshes.
+  - The function `set_magnetization` can be used to set the initial values of the magnetization.
+  - `TommosRunner` is the external runner defining the `tommos` command to run.
+  - Plugins for `micromagneticdata` for reading simulation results.
+  - `visualization` module for high-level functions plotting meshes, magnetization fields, and hysteresis loops.
+  - Jupyter notebooks for quickstart, multigrain tutorial, and mesh generation.
+
+### Changed
+
+`mammos-ai`
+: - Impose the beyond Stoner-Wohlfarth fixed-angle subpackage to use the entity `MagnetocrystallineAnisotropyConstantK1` and the letter `K1` instead of `Ku` and `K` as much as possible. Entities `UniaxialAnisotropyConstant` (`Ku`) are allowed but converted to `K1` internally. ([PR49](https://github.com/MaMMoS-project/mammos-ai/pull/49))
+
+`mammos-analysis`
+: - Changed `kuzmin_formula` to return a `SpontaneousMagnetization` entity and reject non-scalar `Ms_0`, `T_c`, and `s` inputs. ([PR105](https://github.com/MaMMoS-project/mammos-analysis/pull/105))
+  - Classes `ExtrinsicProperties`, `MaximumEnergyProductProperties` and `LinearSegmentProperties` in the `hysteresis` module are now EntityCollection subclasses, so they can be converted to pandas dataframes and stored in the mammos-entity file formats. ([PR121](https://github.com/MaMMoS-project/mammos-analysis/pull/121))
+  - Removed dependency of `KuzminResult` object from pydantic. Therefore input validation is manually run at initialization and the `pydantic` dependency of the package is removed. ([PR123](https://github.com/MaMMoS-project/mammos-analysis/pull/123))
+
+`mammos-dft`
+: - The `MicromagneticProperties` class is now a subclass of `mammos_entity.EntityCollection` and not a Pydantic `dataclass` anymore. Therefore the `pydantic` dependency was removed. ([PR76](https://github.com/MaMMoS-project/mammos-dft/pull/76))
+
+`mammos-entity`
+: - The name `description` is now allowed as key for an entity-like in an EntityCollection. ([PR235](https://github.com/MaMMoS-project/mammos-entity/pull/235))
+  - The `description` argument in the creation of an `Entity` must be a keyword argument when initializing an `Entity`. ([PR257](https://github.com/MaMMoS-project/mammos-entity/pull/257))
+  - Removed entity factory of short-hand functions. ([PR270](https://github.com/MaMMoS-project/mammos-entity/pull/270))
+  - Updated packaged ontology to MagMO 0.0.6 (https://w3id.org/emmo/domain/magnetic-materials/0.0.6/inferred). ([PR280](https://github.com/MaMMoS-project/mammos-entity/pull/280))
+  - `EntityCollection` HTML output now contains a plain-text fallback, so notebook viewers that drop stylesheets, such as GitHub, show the collection as text instead of unstyled markup. ([PR292](https://github.com/MaMMoS-project/mammos-entity/pull/292))
+  - The mammos files now contain a new metadata, `ontology`, specifying the IRI and version of the used ontology to generate the files. For yaml and hdf5 files, keys `ontology_label` and `ontology_iri` have been renamed to `label` and `iri`, respectively. All metadata lines in csv files are now commented with the `#` symbol. ([PR295](https://github.com/MaMMoS-project/mammos-entity/pull/295))
+
+`mammos-spindynamics`
+: - The `MagnetizationData` class is now a subclass of `mammos_entity.EntityCollection` and not a Pydantic `dataclass` anymore. Therefore the `pydantic` dependency was removed. ([PR98](https://github.com/MaMMoS-project/mammos-spindynamics/pull/98))
+  - The property `U_binder` for both `RunData` and `TemperatureSweepData` is now called `U_L` and it returns a `mammos_entity.Entity` object with label `BinderCumulant`. ([PR110](https://github.com/MaMMoS-project/mammos-spindynamics/pull/110))
+
+### Fixed
+
+`mammos-analysis`
+: - Fixed logic of extracting hysteresis extrinsic properties if magnetization is flat zero. ([PR145](https://github.com/MaMMoS-project/mammos-analysis/pull/145))
+
+`mammos-entity`
+: - Fixed logic of the function `mammos_entity.search_labels`. Now it is possible to run `search_labels("")` to get all possible the ontology labels. ([PR224](https://github.com/MaMMoS-project/mammos-entity/pull/224))
+  - Fixed `EntityCollection.metadata()` returning an empty dictionary for nested `EntityCollection` entries; metadata of nested collections is now resolved recursively. ([PR286](https://github.com/MaMMoS-project/mammos-entity/pull/286))
+
+### Misc
+
+`mammos-entity`
+:  - Extended the HDF5 API documentation with a description of the HDF5 file structure and the interpretation rules for groups and datasets. ([PR242](https://github.com/MaMMoS-project/mammos-entity/pull/242))
+  - Ontology queries during Entity creation are now cached to speed up repeated creation of the same entity. ([PR250](https://github.com/MaMMoS-project/mammos-entity/pull/250))
+  - The shipped ontology is now in `xml` format in order to speed up loading. ([PR303](https://github.com/MaMMoS-project/mammos-entity/pull/303))
+
+## 0.13.0 -- 2026-04-22
+
+### Added
+
+`mammos-analysis`
+: - Added `mammos_analysis.demag.demag_cuboid` to provide a function for calculating
+    the demagnetizing factors of a rectangular prism. ([PR70](https://github.com/MaMMoS-project/mammos-analysis/pull/70))
+
+### Changed
+`mammos-entity`
+: - Updated versions of shipped ontologies: Magnetic Materials domain Ontology (MagMO) to 0.0.5. ([PR215](https://github.com/MaMMoS-project/mammos-entity/pull/215))
+
 ## 0.12.1 -- 2026-03-10
 
 ### Changed
