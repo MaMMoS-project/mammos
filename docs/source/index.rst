@@ -126,26 +126,11 @@ instructions <https://docs.jax.dev/en/latest/installation.html>`__.
       To conveniently work with the notebook tutorials we install
       ``jupyterlab``.
 
-      Some examples also require `esys-escript
-      <https://github.com/LutzGross/esys-escript.github.io>`__. On linux we can
-      install it from conda-forge. On Mac or Windows refer to the esys-escript
-      installation instructions:
+      .. code:: shell
 
-      - Linux:
-
-        .. code:: shell
-
-           pixi init
-           pixi add python=3.11 jupyterlab esys-escript uppasd mammos
-           pixi add --pypi "jax[cuda12]"  # assuming an NVIDIA GPU with CUDA 12, see comment above
-
-      - Mac/Windows:
-
-        .. code:: shell
-
-           pixi init
-           pixi add python=3.11 jupyterlab uppasd mammos
-           pixi add --pypi "jax[cuda12]"  # assuming an NVIDIA GPU with CUDA 12, see comment above
+          pixi init
+          pixi add python=3.14 jupyterlab uppasd mammos
+          pixi add --pypi tommos-adapter "jax[cuda12]"  # assuming an NVIDIA GPU with CUDA 12, see comment above
 
       Finally start a shell where the installed packages are available:
 
@@ -163,20 +148,15 @@ instructions <https://docs.jax.dev/en/latest/installation.html>`__.
       To conveniently work with the notebook tutorials we install
       ``jupyterlab``.
 
-      Some examples also require `esys-escript
-      <https://github.com/LutzGross/esys-escript.github.io>`__. On linux we can
-      install it from conda-forge. On Mac or Windows refer to the esys-escript
-      installation instructions.
-
       .. code:: shell
 
-         conda create -n mammos-environment python=3.11 pip jupyterlab esys-escript uppasd mammos
+         conda create -n mammos-environment python=3.14 pip jupyterlab uppasd mammos
          conda activate mammos-environment
-         pip install "jax[cuda12]"  # assuming an NVIDIA GPU with CUDA 12, see comment above
+         pip install tommos-adapter "jax[cuda12]"  # assuming an NVIDIA GPU with CUDA 12, see comment above
 
    .. tab-item:: pip
 
-      Requirements: ``python=3.11`` and ``pip``
+      Requirements: ``python>=3.11`` and ``pip``
 
       When using ``pip`` we recommend creating a virtual environment to isolate the MaMMoS installation.
 
@@ -207,12 +187,6 @@ instructions <https://docs.jax.dev/en/latest/installation.html>`__.
 
         pip install mammos
         pip install "jax[cuda12]"  # assuming an NVIDIA GPU with CUDA 12, see comment above
-
-      Some examples also require `esys-escript
-      <https://github.com/LutzGross/esys-escript.github.io>`__, or `UppASD
-      <https://github.com/uppasd/uppasd>`__ which must be installed separately.
-      Please refer to the documentation of esys-escript and UppASD for
-      installation instructions.
 
 .. include:: /downloading-examples.rst
 
