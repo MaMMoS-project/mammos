@@ -116,6 +116,8 @@ autodoc_default_options = {
     "private-members": False,
     # Autodoc special members (for the moment only __init__)
     "special-members": "__init__",
+    # Narrowed down by skip_foreign_imported_member.
+    "imported-members": True,
 }
 intersphinx_mapping = {
     "astropy": ("https://docs.astropy.org/en/stable", None),
@@ -268,6 +270,34 @@ def missing_reference_handler(
             return intersphinx.missing_reference(app, env, node, contnode)
 
 
+def skip_foreign_imported_member(
+    app: application.Sphinx,
+    what: str,
+    name: str,
+    obj,  # noqa: ANN001
+    skip: bool,  # noqa: ARG001
+    options,  # noqa: ANN001,ARG001
+) -> bool | None:
+    """Skip imported module members, except re-exports from the module's submodules.
+
+    ``tommos_adapter.create_mesh``, defined in ``tommos_adapter._mesh``, is
+    kept; ``pytest`` imported into a module is skipped. Names in the module's
+    ``__all__`` are always kept.
+    """
+    if what != "module":
+        return None
+    # Set by autodoc while it collects the members of this module.
+    module_name = app.env.current_document.autodoc_module
+    obj_module = getattr(obj, "__module__", None)
+    if not isinstance(obj_module, str) or obj_module == module_name:
+        return None
+    if name in getattr(sys.modules.get(module_name), "__all__", ()):
+        return None
+    if obj_module.startswith(module_name + "."):
+        return None
+    return True
+
+
 def copy_anywidget(app: application.Sphinx, exception: Exception | None) -> None:
     """Copy the installed anywidget's AMD bundle and license to _static/anywidget/.
 
@@ -318,6 +348,7 @@ def check_html_manager_version(
 
 def setup(app: application.Sphinx):
     app.connect("autodoc-process-signature", autodoc_process_signature_handler)
+    app.connect("autodoc-skip-member", skip_foreign_imported_member)
     app.connect("config-inited", check_html_manager_version)
     app.connect("build-finished", copy_anywidget)
     app.connect("missing-reference", missing_reference_handler)
