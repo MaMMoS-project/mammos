@@ -6,6 +6,13 @@ This project uses [towncrier](https://towncrier.readthedocs.io/) and the changes
 
 <!-- towncrier release notes start -->
 
+## [mammos 0.14.0](https://github.com/MaMMoS-project/mammos/tree/0.14.0) – 2026-12-16
+
+### Misc
+
+- Documentation: support PyVista HTML plots in static webpages and vendor required js libraries. ([#150](https://github.com/MaMMoS-project/mammos/pull/150))
+
+
 ## [mammos 0.13.0](https://github.com/MaMMoS-project/mammos/tree/0.13.0) – 2026-04-22
 
 ### Misc

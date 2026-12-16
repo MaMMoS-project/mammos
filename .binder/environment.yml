@@ -11,4 +11,4 @@ dependencies:
   - neper
   - pip
   - pip:
-      - mammos==0.13.0
+      - mammos==0.14.0
