@@ -96,7 +96,6 @@ nb_ipywidgets_js = {
 templates_path = ["_templates"]
 autosummary_generate = True
 autosummary_generate_overwrite = True
-autodoc_mock_imports = ["esys-escript"]
 autodoc_class_signature = "separated"
 autoclass_content = "class"
 autodoc_typehints = "description"
