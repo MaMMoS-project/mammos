@@ -27,7 +27,7 @@ prepare-local:
 	rsync -a ../examples/ source/demonstrator/
 
 clean:
-	rm -rf build packages source/api/mammos* source/demonstrator source/examples/mammos*
+	rm -rf build packages source/api/mammos* source/demonstrator source/examples/mammos* source/examples/tommos*
 
 .PHONY: help prepare clean Makefile
 

@@ -28,8 +28,8 @@ of the individual notebooks.
    hard-magnet-ai-surrogate-model
    sensor
    dakota
-   uniform-sphere-instability
-   mammos-thinfilm-simulation
+   tommos-energy-minimization
+   micromagnetic-mammos-letters
    spindynamics-temperature-dependent-parameters
 
 .. list-table::
@@ -47,6 +47,10 @@ of the individual notebooks.
      - |3-mybinder| |3-mpcdf|
    * - :doc:`dakota`
      -
+   * - :doc:`tommos-energy-minimization`
+     - |6-mybinder| |6-mpcdf|
+   * - :doc:`micromagnetic-mammos-letters`
+     - |7-mybinder| |7-mpcdf|
    * - :doc:`spindynamics-temperature-dependent-parameters`
      - |5-mybinder| |5-mpcdf|
 
@@ -84,3 +88,11 @@ Additional notebooks showing more (low-level) details for the individual framewo
    :target: https://mybinder.org/v2/gh/mammos-project/mammos/latest?urlpath=lab%2Ftree%2Fexamples%2Fspindynamics-temperature-dependent-parameters.ipynb
 .. |5-mpcdf| image:: /_static/badge-launch-binder2.svg
    :target: https://notebooks.mpcdf.mpg.de/binder/v2/gl/mammos-project%2Fmammos/latest?urlpath=lab%2Ftree%2Fexamples%2Fspindynamics-temperature-dependent-parameters.ipynb
+.. |6-mybinder| image:: /_static/badge-launch-binder.svg
+   :target: https://mybinder.org/v2/gh/mammos-project/mammos/latest?urlpath=lab%2Ftree%2Fexamples%2Ftommos-energy-minimization.ipynb
+.. |6-mpcdf| image:: /_static/badge-launch-binder2.svg
+   :target: https://notebooks.mpcdf.mpg.de/binder/v2/gl/mammos-project%2Fmammos/latest?urlpath=lab%2Ftree%2Fexamples%2Ftommos-energy-minimization.ipynb
+.. |7-mybinder| image:: /_static/badge-launch-binder.svg
+   :target: https://mybinder.org/v2/gh/mammos-project/mammos/latest?urlpath=lab%2Ftree%2Fexamples%2Fmicromagnetic-mammos-letters.ipynb
+.. |7-mpcdf| image:: /_static/badge-launch-binder2.svg
+   :target: https://notebooks.mpcdf.mpg.de/binder/v2/gl/mammos-project%2Fmammos/latest?urlpath=lab%2Ftree%2Fexamples%2Fmicromagnetic-mammos-letters.ipynb
