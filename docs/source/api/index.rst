@@ -9,6 +9,6 @@ API Reference
    mammos_analysis
    mammos_dft
    mammos_entity
-   mammos_mumag
+   tommos_adapter
    mammos_spindynamics
    mammos_units

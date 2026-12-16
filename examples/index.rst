@@ -28,6 +28,8 @@ of the individual notebooks.
    hard-magnet-ai-surrogate-model
    sensor
    dakota
+   uniform-sphere-instability
+   mammos-thinfilm-simulation
    spindynamics-temperature-dependent-parameters
 
 .. list-table::
