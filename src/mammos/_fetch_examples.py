@@ -2,6 +2,7 @@
 
 import importlib
 import re
+import warnings
 from pathlib import Path
 
 import requests
@@ -105,8 +106,13 @@ def fetch_notebooks_for_repo(
 
     for notebook in notebooks:
         notebook_url = url_from_template(repository, version, repo_dir, notebook)
-        notebook_content = fetch_file(notebook_url)
-        (output_dir / notebook).write_bytes(notebook_content)
+        try:
+            notebook_content = fetch_file(notebook_url)
+            (output_dir / notebook).write_bytes(notebook_content)
+        except RuntimeError as e:
+            warnings.warn(
+                f"Download failed for {notebook}, skipping\n{e}", stacklevel=2
+            )
 
 
 def show_files(base_dir: Path) -> None:
