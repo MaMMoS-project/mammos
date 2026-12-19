@@ -7,7 +7,7 @@ dependencies:
   - bayesian-optimization
   - ubermag>=2026.12
   - uppasd
-  - tetgen
+  - python-tetgen>=0.8.4,<0.9
   - neper
   - pip
   - pip:
